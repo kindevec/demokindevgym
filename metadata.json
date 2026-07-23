@@ -1,0 +1,6 @@
+{
+  "name": "Titanium Forge",
+  "description": "Landing Page para un Box de CrossFit de alta intensidad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-asphalt: #050505;
+  --color-surface: #111111;
+  --color-volt: #FF2E00;
+  --color-concrete: #888888;
+  --font-heading: 'Oswald', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-asphalt text-white font-body antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading uppercase;
+  }
+}
+
+/* Hide scrollbar for the marquee gallery */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
