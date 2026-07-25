@@ -1,11 +1,22 @@
-import { Instagram, Youtube, MapPin } from 'lucide-react';
+import { Instagram, MapPin } from 'lucide-react';
+import { Link } from '../hooks/useRoute';
+import type { Route } from '../hooks/useRoute';
+
+const navItems: { label: string; to: Route }[] = [
+  { label: 'Inicio', to: '/' },
+  { label: 'Nosotros', to: '/nosotros' },
+  { label: 'Servicios y Clases', to: '/servicios' },
+  { label: 'Planes', to: '/planes' },
+  { label: 'Tienda', to: '/tienda' },
+  { label: 'Contacto', to: '/contacto' },
+];
 
 export default function Footer() {
   return (
     <footer className="bg-asphalt pt-20 pb-24 md:pb-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
         <div className="sm:col-span-2 lg:col-span-2">
-          <div className="flex items-center gap-3 mb-6">
+          <Link to="/" className="flex items-center gap-3 mb-6">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-volt" strokeWidth="2.5">
               <path d="M12 4C9 4 7 6 7 9V12H17V9C17 6 15 4 12 4Z" strokeLinejoin="round"/>
               <path d="M6 12C4 12 3 13 3 15C3 19 7 21 12 21C17 21 21 19 21 15C21 13 20 12 18 12H6Z" fill="currentColor" fillOpacity="0.2"/>
@@ -13,7 +24,7 @@ export default function Footer() {
             <span className="font-heading font-black text-2xl tracking-tighter uppercase">
               TITANIUM <span className="text-volt">FORGE</span>
             </span>
-          </div>
+          </Link>
           <p className="text-concrete font-medium max-w-sm text-sm md:text-base leading-relaxed">
             El único box donde el dolor se convierte en poder. No aceptamos excusas, solo compromiso total. Forjamos máquinas.
           </p>
@@ -33,9 +44,9 @@ export default function Footer() {
         <div>
           <h4 className="font-heading font-black text-lg uppercase tracking-wide mb-6 text-white">Navegación</h4>
           <ul className="space-y-4">
-            {['Inicio', 'Clases', 'Entrenadores', 'Membresías', 'Redes'].map(item => (
-              <li key={item}>
-                <a href={`#${item.toLowerCase()}`} className="text-concrete hover:text-volt font-bold uppercase text-xs tracking-widest transition-colors">{item}</a>
+            {navItems.map(item => (
+              <li key={item.to}>
+                <Link to={item.to} className="text-concrete hover:text-volt font-bold uppercase text-xs tracking-widest transition-colors">{item.label}</Link>
               </li>
             ))}
           </ul>

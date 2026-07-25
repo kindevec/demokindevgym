@@ -27,3 +27,89 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ── CTA Pulse Animation ── */
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 46, 0, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 46, 0, 0); }
+}
+
+.animate-cta-pulse {
+  animation: ctaPulse 2.5s ease-in-out infinite;
+}
+
+/* ── Scroll Indicator Breathing ── */
+@keyframes scrollBreath {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.4; transform: translateY(8px); }
+}
+
+.animate-scroll-breath {
+  animation: scrollBreath 2s ease-in-out infinite;
+}
+
+/* ── WhatsApp Pulse ── */
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+}
+
+.animate-wa-pulse {
+  animation: waPulse 2s ease-in-out infinite;
+}
+
+/* ── Live Indicator Dot Pulse ── */
+@keyframes liveDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.animate-live-dot {
+  animation: liveDot 1.5s ease-in-out infinite;
+}
+
+/* ── SVG Check Draw ── */
+@keyframes checkDraw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: checkDraw 0.4s ease-out forwards;
+}
+
+/* ── Star Fill ── */
+@keyframes starFill {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-star-fill {
+  animation: starFill 0.3s ease-out forwards;
+}
+
+/* ── Floating Label Input ── */
+.floating-label-input:focus ~ .floating-label,
+.floating-label-input:not(:placeholder-shown) ~ .floating-label {
+  transform: translateY(-1.5rem) scale(0.8);
+  color: #FF2E00;
+}
+
+/* ── Respect Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-cta-pulse,
+  .animate-scroll-breath,
+  .animate-wa-pulse,
+  .animate-live-dot,
+  .animate-check-draw,
+  .animate-star-fill {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
